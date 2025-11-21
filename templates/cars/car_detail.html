@@ -1,0 +1,396 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ car.name }} - Details</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+        }
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .back-link {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-link:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(-4px);
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        h1 { 
+            margin-top: 0; 
+            margin-bottom: 30px; 
+            text-align: center; 
+            font-size: 36px;
+            color: #2d3748;
+            font-weight: 700;
+        }
+        .gallery { 
+            display: flex; 
+            gap: 16px; 
+            margin-bottom: 30px; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+        }
+        .gallery img { 
+            width: 480px; 
+            height: 320px; 
+            object-fit: cover; 
+            border-radius: 15px; 
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        .details { 
+            display: flex; 
+            gap: 30px; 
+            flex-wrap: wrap; 
+            justify-content: space-between; 
+        }
+        .left { 
+            flex: 2; 
+            min-width: 300px; 
+            padding: 20px;
+        }
+        .left p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 16px;
+        }
+        .price-tag {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 12px;
+            font-size: 18px;
+            color: #667eea;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        .right { 
+            flex: 1; 
+            min-width: 280px; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 28px; 
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .right h3 { 
+            margin-top: 0; 
+            margin-bottom: 20px;
+            color: #2d3748;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        form label { 
+            display: block; 
+            margin-top: 16px; 
+            margin-bottom: 6px; 
+            font-weight: 600; 
+            color: #2d3748; 
+            font-size: 14px;
+        }
+        form input, form textarea { 
+            width: 100%; 
+            padding: 12px; 
+            margin-top: 4px; 
+            box-sizing: border-box; 
+            border-radius: 10px; 
+            border: 2px solid #e2e8f0; 
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        form input[type="date"] { 
+            cursor: pointer; 
+        }
+        form .helptext { 
+            font-size: 11px; 
+            color: #718096; 
+            margin-top: 4px; 
+            display: block; 
+        }
+        form .errorlist { 
+            color: #e53e3e; 
+            font-size: 12px; 
+            margin-top: 6px; 
+            list-style: none; 
+            padding: 0; 
+            background: #fed7d7;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #e53e3e;
+        }
+        .cost-summary { 
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 20px; 
+            border-radius: 12px; 
+            margin-top: 20px; 
+            border-left: 5px solid #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+        .cost-summary h4 { 
+            margin: 0 0 12px; 
+            color: #667eea; 
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .cost-summary p { 
+            margin: 6px 0; 
+            color: #2d3748;
+            font-size: 14px;
+        }
+        .total-cost { 
+            font-size: 24px; 
+            font-weight: bold; 
+            color: #28a745; 
+            margin-top: 12px; 
+        }
+        .btn { 
+            display: inline-block; 
+            padding: 16px 32px; 
+            border-radius: 12px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff; 
+            text-decoration: none; 
+            font-weight: 600; 
+            border: none; 
+            cursor: pointer; 
+            margin-top: 20px; 
+            width: 100%; 
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            letter-spacing: 0.5px;
+        }
+        .btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        .sent { 
+            color: #22543d; 
+            font-weight: 600; 
+            margin-bottom: 16px; 
+            text-align: center; 
+            padding: 16px; 
+            background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+            box-shadow: 0 2px 10px rgba(40, 167, 69, 0.2);
+        }
+        @media (max-width: 800px) { 
+            .details { 
+                flex-direction: column; 
+            } 
+            .gallery img { 
+                width: 100%; 
+                height: auto; 
+            }
+            .container {
+                padding: 24px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+        #cost-summary-dynamic { 
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">🚗 Premium Car Rental</div>
+            <a href="{% url 'car_list' %}" class="back-link">← Back to list</a>
+        </div>
+    </div>
+    <div class="container">
+        <h1>{{ car.name }}</h1>
+        <div class="gallery">
+            {% for img in car.images %}
+                <img src="{{ MEDIA_URL }}car_images/{{ img }}" 
+                     alt="{{ car.name }}"
+                     onerror="this.onerror=null; this.style.display='none'; console.error('Image not found: {{ MEDIA_URL }}car_images/{{ img }}');">
+            {% endfor %}
+            {% if not car.images %}
+                <div style="width:480px;height:320px;background:#eee;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#999">No images available</div>
+            {% endif %}
+        </div>
+        <div class="details">
+            <div class="left">
+                <p>{{ car.description }}</p>
+                {% if car.price_per_day %}<div class="price-tag"><strong>Price per day:</strong> ₱{{ car.price_per_day }}</div>{% endif %}
+            </div>
+            <div class="right">
+                <h3>Book this car</h3>
+                {% if sent %}<div class="sent">Your rental inquiry was sent. Thank you!</div>{% endif %}
+                <form method="post" id="rental-form">
+                    {% csrf_token %}
+                    <div>
+                        <label for="{{ form.name.id_for_label }}">Name *</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}<ul class="errorlist">{{ form.name.errors }}</ul>{% endif %}
+                    </div>
+                    <div>
+                        <label for="{{ form.email.id_for_label }}">Email *</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<ul class="errorlist">{{ form.email.errors }}</ul>{% endif %}
+                    </div>
+                    <div>
+                        <label for="{{ form.mobile.id_for_label }}">Mobile</label>
+                        {{ form.mobile }}
+                        {% if form.mobile.errors %}<ul class="errorlist">{{ form.mobile.errors }}</ul>{% endif %}
+                    </div>
+                    <div>
+                        <label for="{{ form.start_date.id_for_label }}">Start Date (Pick-up) *</label>
+                        {{ form.start_date }}
+                        {% if form.start_date.help_text %}<span class="helptext">{{ form.start_date.help_text }}</span>{% endif %}
+                        {% if form.start_date.errors %}<ul class="errorlist">{{ form.start_date.errors }}</ul>{% endif %}
+                    </div>
+                    <div>
+                        <label for="{{ form.end_date.id_for_label }}">End Date (Return) *</label>
+                        {{ form.end_date }}
+                        {% if form.end_date.help_text %}<span class="helptext">{{ form.end_date.help_text }}</span>{% endif %}
+                        {% if form.end_date.errors %}<ul class="errorlist">{{ form.end_date.errors }}</ul>{% endif %}
+                    </div>
+                    <div id="cost-summary-dynamic" class="cost-summary">
+                        <h4>Rental Summary</h4>
+                        <p id="duration-display">Duration: <span id="days-count">0</span> day(s)</p>
+                        <p>Price per day: ₱{{ car.price_per_day }}</p>
+                        <p class="total-cost">Total: ₱<span id="total-cost-display">0.00</span></p>
+                    </div>
+                    {% if total_cost and rental_days %}
+                    <div class="cost-summary">
+                        <h4>Rental Summary</h4>
+                        <p>Duration: {{ rental_days }} day(s)</p>
+                        <p>Price per day: ₱{{ car.price_per_day }}</p>
+                        <p class="total-cost">Total: ₱{{ total_cost|floatformat:2 }}</p>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <label for="{{ form.message.id_for_label }}">Additional Message</label>
+                        {{ form.message }}
+                        {% if form.message.errors %}<ul class="errorlist">{{ form.message.errors }}</ul>{% endif %}
+                    </div>
+                    <button class="btn" type="submit">Send Rental Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        const startDateInput = document.getElementById('{{ form.start_date.id_for_label }}');
+        const endDateInput = document.getElementById('{{ form.end_date.id_for_label }}');
+        
+        // Update end date minimum when start date changes
+        if (startDateInput && endDateInput) {
+            startDateInput.addEventListener('change', function() {
+                if (startDateInput.value) {
+                    endDateInput.min = startDateInput.value;
+                    // If end date is before new start date, clear it
+                    if (endDateInput.value && endDateInput.value < startDateInput.value) {
+                        endDateInput.value = '';
+                    }
+                }
+            });
+        }
+        
+        {% if car.price_per_day %}
+        const pricePerDay = {{ car.price_per_day }};
+        const costSummary = document.getElementById('cost-summary-dynamic');
+        const daysCount = document.getElementById('days-count');
+        const totalCostDisplay = document.getElementById('total-cost-display');
+        
+        function calculateCost() {
+            const startDate = startDateInput.value;
+            const endDate = endDateInput.value;
+            
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                
+                if (end >= start) {
+                    const diffTime = Math.abs(end - start);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                    const totalCost = diffDays * pricePerDay;
+                    
+                    daysCount.textContent = diffDays;
+                    totalCostDisplay.textContent = totalCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    costSummary.style.display = 'block';
+                } else {
+                    costSummary.style.display = 'none';
+                }
+            } else {
+                costSummary.style.display = 'none';
+            }
+        }
+        
+        if (startDateInput && endDateInput) {
+            startDateInput.addEventListener('change', calculateCost);
+            endDateInput.addEventListener('change', calculateCost);
+            
+            // Calculate on page load if dates are already filled (e.g., after form validation error)
+            if (startDateInput.value && endDateInput.value) {
+                calculateCost();
+            }
+        }
+        {% endif %}
+    </script>
+</body>
+</html>

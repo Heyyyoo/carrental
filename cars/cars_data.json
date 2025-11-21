@@ -1,0 +1,57 @@
+[
+    {
+        "id": 1,
+        "slug": "toyota-vios",
+        "name": "Toyota Vios",
+        "description": "Comfortable sedan for city driving. Seats 5, automatic transmission.",
+        "price_per_day": "1800.00",
+        "images": [
+            "car1_1.jpg",
+            "car1_2.jpg"
+        ]
+    },
+    {
+        "id": 2,
+        "slug": "honda-civic",
+        "name": "Honda Civic",
+        "description": "Sporty and efficient. Good for longer trips.",
+        "price_per_day": "2500.00",
+        "images": [
+            "car2_1.jpg",
+            "car2_2.jpg"
+        ]
+    },
+    {
+        "id": 3,
+        "slug": "suzuki-swift",
+        "name": "Suzuki Swift",
+        "description": "Compact and nimble, great for tight city streets.",
+        "price_per_day": "1500.00",
+        "images": [
+            "car3_1.jpg",
+            "car3_2.jpg"
+        ]
+    },
+    {
+        "id": 4,
+        "slug": "nissan-almera",
+        "name": "Nissan Almera",
+        "description": "Spacious and fuel-efficient sedan. Perfect for family trips with ample trunk space.",
+        "price_per_day": "2000.00",
+        "images": [
+            "car4_1.jpg",
+            "car4_2.jpg"
+        ]
+    },
+    {
+        "id": 5,
+        "slug": "mitsubishi-mirage",
+        "name": "Mitsubishi Mirage",
+        "description": "Economical and easy to park. Ideal for daily commutes and city driving.",
+        "price_per_day": "1400.00",
+        "images": [
+            "car5_1.jpg",
+            "car5_2.jpg"
+        ]
+    }
+]
