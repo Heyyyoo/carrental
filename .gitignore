@@ -14,7 +14,7 @@ env/
 ENV/
 .env
 *.log
-media/
+!media/car_images/
 staticfiles/
 .idea/
 .vscode/
